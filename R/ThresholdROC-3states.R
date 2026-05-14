@@ -494,7 +494,7 @@ icParam3 <- function(k1, k2, k3, rho, costs=matrix(c(0, 1, 1, rho[1]/rho[2], 0, 
   ic1 <- c(cut[1]+qnorm(a/2)*se[1],cut[1]+qnorm(1-a/2)*se[1])
   ic2 <- c(cut[2]+qnorm(a/2)*se[2],cut[2]+qnorm(1-a/2)*se[2])
   # results
-  ic <- list(lower1=ic1[1],upper1=ic1[2],lower2=ic2[1],upper2=ic2[2],alpha=a, ci.method="param")
+  ic <- list(lower1=as.numeric(ic1[1]), upper1=as.numeric(ic1[2]), lower2=as.numeric(ic2[1]), upper2=as.numeric(ic2[2]), alpha=a, ci.method="param")
   return(ic)
 }
 

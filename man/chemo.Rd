@@ -1,11 +1,16 @@
 \name{chemo}
 \alias{chemo}
 \docType{data}
-\title{Response to chemotherapy data set
-%%   ~~ data name/kind ... ~~
+\title{Response to chemotherapy data
 }
 \description{
-This dataset contains Standardized Uptake Value (SUV) measurements (\code{SUV} variable) from 50 patients of breast cancer who underwent chemotherapy. After surgery, response to chemotherapy was evaluated using the pathology results in the surgical specimens, which was taken as gold standard by assigning one of the following three states: stable disease, partial remission and complete remission (\code{resp} variable). A column indicating the identifier of the patient is also included (\code{id} variable).
+This \code{data.frame} contains the data from a study on large primary breast cancer, in which the aim was to evaluate teh use of PET/CT imagining in predicting response to neoadjuvant chemotherapy. The study recruited 50 patients. The following variables have been collected:
+
+\itemize{
+  \item{\code{id}   Patient identifier}
+  \item{\code{SUV}    percent change in maximum standardised uptake value (SUV) (\%) between the baseline evaluation (before treatment) and the evaluation after two cycles of neoadjuvant chemotherapy, quantified using PET/CT imaging. The following formula was used to calculate this variable: \deqn{\frac{\mbox{SUV}_b-\mbox{SUV}_2}{\mbox{SUV}_b} \cdot 100,} where \eqn{\mbox{SUV}_b} is the maximum SUV in the baseline evaluation and \eqn{\mbox{SUV}_2} is the maximum SUV after two cycles}
+  \item{\code{resp}   Response evaluated after the completion of the neoadjuvant chemotherapy, in accordance with the RECIST guidelines: complete response (lesions completely disappeared), partial response (lesions showed at least a 30\% decrease in size), stable disease (otherwise)}
+}
 }
 \usage{data("chemo")}
 
