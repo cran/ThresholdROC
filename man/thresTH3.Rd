@@ -46,19 +46,35 @@ second parameter of the third distribution.
 3-dimensional vector of prevalences.
 }
   \item{costs}{
-cost matrix. Costs should be entered as a 3x3 matrix, where the first row corresponds to the costs associated with the classification of subjects in state 1 (C11, C12 and C13), second row corresponds to the costs associated with the classification of subjects in state 2 (C21, C22 and C23) and the third row corresponds to the costs associated with classification of subjects in state 3 (C31, C32, C33), where Cij is the cost of classifying an individual of class i as class j. Default cost values are a combination of costs that leads to the same thresholds as the Youden index method (see \bold{References} for details).
+cost matrix. Costs should be entered as a 3x3 matrix, where the first row corresponds to the costs associated with the classification of subjects in state 1 (C11, C12 and C13), second row corresponds to the costs associated with the classification of subjects in state 2 (C21, C22 and C23) and the third row corresponds to the costs associated with classification of subjects in state 3 (C31, C32, C33), where Cij is the cost of classifying an individual of class i as class j.
+
+Default cost values are a combination of costs that leads to the same thresholds as the Youden index method (see \bold{References} for details).
 }
   \item{q1}{
-probability of the distribution taking lower values in order to determine a low quantile. Default, 0.05. See \bold{Details}.
+probability of the distribution taking lower values in order to determine a low quantile.
+
+Default, 0.05.
+
+See \bold{Details}.
   }
   \item{q2}{
-probability of the middle distribution in order to determine a medium quantile. Default, 0.5. See \bold{Details}.
+probability of the middle distribution in order to determine a medium quantile.
+
+Default, 0.5.
+
+See \bold{Details}.
   }
   \item{q3}{
-probability of the the distribution taking higher values in order to determine a high quantile. Default, 0.95. See \bold{Details}.
+probability of the the distribution taking higher values in order to determine a high quantile.
+
+Default, 0.95.
+
+See \bold{Details}.
   }
   \item{tol}{
-tolerance to be used in function \code{uniroot}. Default, 10^(-8).
+tolerance to be used in function \code{uniroot}.
+
+Default, 10^(-8).
 }
 }
 \details{

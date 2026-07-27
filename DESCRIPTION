@@ -1,8 +1,8 @@
 Package: ThresholdROC
 Type: Package
 Title: Optimum Threshold Estimation
-Version: 2.9.6
-Date: 2026-05-14
+Version: 2.10.0
+Date: 2026-07-27
 Authors@R: c(person("Sara", "Perez-Jaume", email = "spjaume@gmail.com", role = c("aut", "cre"),
              comment = c(ORCID = "0000-0002-9805-4810")),
              person("Natalia", "Pallares", role = "aut", comment = c(ORCID = "0000-0002-1462-379X")),
@@ -13,11 +13,11 @@ Depends: R (>= 3.1)
 Imports: MASS, numDeriv, pROC, ks
 LazyData: TRUE
 NeedsCompilation: no
-Packaged: 2026-05-14 18:28:33 UTC; spjau
+Packaged: 2026-07-27 05:36:54 UTC; spjau
 Author: Sara Perez-Jaume [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-9805-4810>),
   Natalia Pallares [aut] (ORCID: <https://orcid.org/0000-0002-1462-379X>),
   Konstantina Skaltsa [aut]
 Maintainer: Sara Perez-Jaume <spjaume@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-05-14 21:40:23 UTC
+Date/Publication: 2026-07-27 07:20:15 UTC

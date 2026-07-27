@@ -23,22 +23,28 @@ an object of class \code{table} or \code{matrix} in the following form:
 where TP=number of true positives, FP=number of false positives, FN=number of false negatives and TN=number of true negatives; that is, a table where the first row corresponds to the positive tests and the second row to the negative tests; the first column corresponds to the diseased subjects and the second one to the healthy individuals. \code{dim(tab)} should be \code{c(2, 2)}.
 }
   \item{method}{
-method for calculating the confidence intervals for sensitivity, specificity, predictive values, accuracy and error rate. The user can choose between \code{"par"} (parametric), \code{"exact"} (exact) and \code{"auto"}, which chooses automatically between the first two options. The eact method is recommended for small sample sizes. Default, \code{"par"}. The user can specify just the initial letters. For more information, see \bold{Details}.
+method for calculating the confidence intervals for sensitivity, specificity, predictive values, accuracy and error rate. The user can choose between \code{"par"} (parametric), \code{"exact"} (exact) and \code{"auto"}, which chooses automatically between the first two options. The exact method is recommended for small sample sizes. The user can specify just the initial letters. For more information, see \bold{Details}.
+
+Default, \code{"par"}.
 }
   \item{casecontrol}{
-were data collected in a case-control study? Default, \code{FALSE}.
+were data collected in a case-control study?
+
+Default, \code{FALSE}.
 }
   \item{p}{
 disease prevalence (only when \code{casecontrol = TRUE}; otherwise, this parameter is ignored).
 }
   \item{conf.level}{
-confidence level for the confidence intervals. Default, 0.95 (95\%).
+confidence level for the confidence intervals.
+
+Default, 0.95 (95\%).
 }
 }
 \details{
 For details about the expressions for the statistical measures calculated by this function, see \bold{References}.
 
-Since sensitivity, specificity, predictive values, accuracy and error rate are proportions, their confidence intervals are calculated using the functions \code{prop.test} (if \code{method = "par"}) and \code{binom.test} (if \code{method = "exact"}) from the \code{stats} package.
+Since sensitivity, specificity, predictive values, accuracy and error rate are proportions, their confidence intervals are calculated using the functions \code{prop.test()} (if \code{method = "par"}) and \code{binom.test()} (if \code{method = "exact"}) from the \code{stats} package. When \code{method = "auto"}, let \eqn{n_0} be the numerator of the proportion and \eqn{n_1} the denominator. Then, \code{method = "par"} will be used when \eqn{n_1 \geq 30} and \eqn{n_0 \geq 5} and \eqn{n_1-n_0 \geq 5}, and \code{method = "exact"} will be used otherwise.
 
 Confidence intervals for the likelihood ratios are calculated using the formulas proposed in Zhou et al (2002), Section 4.1.3. Furthermore, when likelihood ratios can not be calculated due to division by 0, the following correction is applied: 0.5 units are added to \code{tab}.
 

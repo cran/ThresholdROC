@@ -114,10 +114,10 @@ diagnostic <- function(tab, method=c("par", "exact", "auto"), casecontrol=FALSE,
   }
   
   # values in tab
-  TP <- tab[1,1]
-  FP <- tab[1,2]
-  FN <- tab[2,1]
-  TN <- tab[2,2]
+  TP <- tab[1, 1]
+  FP <- tab[1, 2]
+  FN <- tab[2, 1]
+  TN <- tab[2, 2]
   
   # Sensitivity (Se)
   Se <- TP/(TP + FN)
@@ -241,7 +241,7 @@ diagnostic <- function(tab, method=c("par", "exact", "auto"), casecontrol=FALSE,
   
   # Error rate (overall probability of misclassification)
   if (!casecontrol){
-    ER <- (FP + FN)/(TP+TN+FP+FN)
+    ER <- (FP + FN)/(TP + TN + FP + FN)
     # CI for error rate
     if (method=="par"){
       ER.ic <- c(ER, prop.test(FP+FN, TP+FP+FN+TN, conf.level=conf.level)$conf.int)

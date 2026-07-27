@@ -72,19 +72,31 @@ a 4-dimensional vector containing:
   Default, \code{c(1, 1, 1, 1)}. If \code{length(lwd)} is not 4, \code{lwd} will be recycled.
 }
   \item{legend}{
-logical asking if an automatic legend should be added to the graph. Default, \code{TRUE}.
+logical asking if an automatic legend should be added to the graph.
+
+Default, \code{TRUE}.
 }
   \item{leg.pos}{
-position of the legend. Default, \code{"topleft"}. Ignored if \code{legend=FALSE}.
+position of the legend.
+
+Default, \code{"topleft"}.
+
+Ignored if \code{legend=FALSE}.
 }
   \item{leg.cex}{
-number that reescales the size of the legend. Ignored if \code{legend=FALSE}. Default, 1.
+number that reescales the size of the legend. Ignored if \code{legend=FALSE}.
+
+Default, 1.
 }
   \item{xlim}{
-2-dimensional vector indicating the lower and upper limits for x-axis. Default value (NULL) sets those limits automatically.
+2-dimensional vector indicating the lower and upper limits for x-axis.
+
+Default value (NULL) sets those limits automatically.
 }
   \item{ylim}{
-2-dimensional vector indicating the lower and upper limits for y-axis. Default value (NULL) sets those limits automatically.
+2-dimensional vector indicating the lower and upper limits for y-axis.
+
+Default value (NULL) sets those limits automatically.
 }
   \item{main, xlab, \dots}{
 further arguments to be passed to \code{plot()}.

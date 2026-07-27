@@ -28,10 +28,14 @@ vector containing the diseased sample values.
 disease prevalence.
 }
   \item{costs}{
-cost matrix. Costs should be entered as a 2x2 matrix, where the first row corresponds to the true positive and true negative costs and the second row to the false positive and false negative costs. Default cost values are a combination of costs that yields R=1, which is equivalent to the Youden index method (for details about this concept, see \bold{References}). It must be set to \code{NULL} if the user prefers to set \code{R} (see next argument).
+cost matrix. Costs should be entered as a 2x2 matrix, where the first row corresponds to the true positive and true negative costs and the second row to the false positive and false negative costs.
+
+Default cost values are a combination of costs that yields R=1, which is equivalent to the Youden index method (for details about this concept, see \bold{References}). It must be set to \code{NULL} if the user prefers to set \code{R} (see next argument).
 }
   \item{R}{
-if the cost matrix \code{costs} is not set, R desired (the algorithm will choose a suitable combination of costs that leads to \code{R}). Default, \code{NULL} (which leads to R=1 using the default \code{costs}).
+if the cost matrix \code{costs} is not set, R desired (the algorithm will choose a suitable combination of costs that leads to \code{R}).
+
+Default, \code{NULL} (which leads to R=1 using the default \code{costs}).
 }
   \item{method}{
 method used in the estimation. The user can specify just the initial letters. Default, \code{"equal"}. See \bold{Details} for more information about the methods available.
@@ -45,10 +49,18 @@ distribution to be assumed for the diseased population. See \bold{Details}.
 
 }
   \item{ci}{
-  should a confidence interval be calculated? Default, \code{TRUE}. The user can set it to \code{FALSE} to supress the calculation of any confidence interval (in that case, arguments \code{ci.method}, \code{B} and \code{alpha} are ignored).
+  should a confidence interval be calculated?
+  
+  Default, \code{TRUE}.
+  
+  The user can set it to \code{FALSE} to supress the calculation of any confidence interval (in that case, arguments \code{ci.method}, \code{B} and \code{alpha} are ignored).
 }
   \item{ci.method}{
-method to be used for the confidence intervals calculation. The user can specify just the initial letters. Default, \code{"delta"}. See \bold{Details} for more information about the methods available.
+method to be used for the confidence intervals calculation. The user can specify just the initial letters.
+
+Default, \code{"delta"}.
+
+See \bold{Details} for more information about the methods available.
 }
   \item{B}{
 number of bootstrap resamples when \code{ci.method = "boot"}. Otherwise, ignored. Default, 1000.
@@ -57,16 +69,24 @@ number of bootstrap resamples when \code{ci.method = "boot"}. Otherwise, ignored
 significance level for the confidence interval. Default, 0.05.
 }
   \item{extra.info}{
-when using \code{method="empirical"}, if set to \code{TRUE} the function returns extra information about the calculation of the threshold. Ignored when \code{method} is not \code{"empirical"}. Default, \code{FALSE}.
+when using \code{method="empirical"}, if set to \code{TRUE} the function returns extra information about the calculation of the threshold. Ignored when \code{method} is not \code{"empirical"}.
+
+Default, \code{FALSE}.
 }
   \item{na.rm}{
-a logical value indicating whether \code{NA} values in \code{k1} and \code{k2} should be stripped before the computation proceeds. Default, \code{FALSE}.
+a logical value indicating whether \code{NA} values in \code{k1} and \code{k2} should be stripped before the computation proceeds.
+
+Default, \code{FALSE}.
 }
   \item{q1}{
-probability of the left distribution in order to determine a low quantile when \code{method="parametric"} (ignored otherwise). Default, 0.05.
+probability of the left distribution in order to determine a low quantile when \code{method="parametric"} (ignored otherwise).
+
+Default, 0.05.
 }
   \item{q2}{
-probability of the right distribution in order to determine a high quantile when \code{method="parametric"} (ignored otherwise). Default, 0.95.
+probability of the right distribution in order to determine a high quantile when \code{method="parametric"} (ignored otherwise).
+
+Default, 0.95.
 }
 }
 \details{

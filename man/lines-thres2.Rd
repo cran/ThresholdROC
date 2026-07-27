@@ -18,13 +18,23 @@ The function includes vertical lines for the threshold and confidence interval i
 an object of class \code{thres2}.
 }
   \item{ci}{
-should the confidence interval be plotted? Default, \code{TRUE}. No confidence interval will be plotted if \code{x} does not contain one (that is, \code{x$CI} is \code{NULL}).
+should the confidence interval be plotted?
+
+Default, \code{TRUE}.
+
+No confidence interval will be plotted if \code{x} does not contain one (that is, \code{x$CI} is \code{NULL}).
 }
   \item{which.boot}{
-in case \code{x} contains confidence intervals calculated by bootstrapping, which one should be printed? The user can choose between \code{"norm"} (based on normal distribution) or \code{"perc"} (based on percentiles). Default, \code{"norm"}. This argument is ignored if the confidence intervals were calculated by the delta method.
+in case \code{x} contains confidence intervals calculated by bootstrapping, which one should be printed? The user can choose between \code{"norm"} (based on normal distribution) or \code{"perc"} (based on percentiles).
+
+Default, \code{"norm"}.
+
+This argument is ignored if the confidence intervals were calculated by the delta method.
 }
   \item{col}{
-color for the threshold and its corresponding confidence interval. Default, 1.
+color for the threshold and its corresponding confidence interval.
+
+Default, 1.
 }
   \item{lty}{
 a 2-dimensional vector containing:
@@ -36,7 +46,9 @@ a 2-dimensional vector containing:
   Default, \code{c(1, 2)}. If \code{length(lty)} is not 2, \code{lty} will be recycled.
 }
   \item{lwd}{
-line width for the threshold and its corresponding confidence interval. Default, 1.
+line width for the threshold and its corresponding confidence interval.
+
+Default, 1.
 }
   \item{\dots}{
 further arguments to be passed to \code{abline()}.

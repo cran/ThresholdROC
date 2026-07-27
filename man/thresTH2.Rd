@@ -35,19 +35,29 @@ second parameter of the distribution chosen for the diseased population.
 disease prevalence.
 }
   \item{costs}{
-cost matrix. Costs should be entered as a 2x2 matrix, where the first row corresponds to the true positive and true negative costs and the second row to the false positive and false negative costs. Default cost values are a combination of costs that yields R=1, which is equivalent to the Youden index method (for details about this concept, see \bold{References}). It must be set to \code{NULL} if the user prefers to set \code{R} (see next argument).
+cost matrix. Costs should be entered as a 2x2 matrix, where the first row corresponds to the true positive and true negative costs and the second row to the false positive and false negative costs.
+
+Default cost values are a combination of costs that yields R=1, which is equivalent to the Youden index method (for details about this concept, see \bold{References}). It must be set to \code{NULL} if the user prefers to set \code{R} (see next argument).
 }
   \item{R}{
-if the cost matrix \code{costs} is not set, R desired (the algorithm will choose a suitable combination of costs that leads to \code{R}). Default, \code{NULL} (which leads to R=1 using the default \code{costs}).
+if the cost matrix \code{costs} is not set, R desired (the algorithm will choose a suitable combination of costs that leads to \code{R}).
+
+Default, \code{NULL} (which leads to R=1 using the default \code{costs}).
 }
   \item{q1}{
-probability of the left distribution in order to determine a low quantile. Default, 0.05.
+probability of the left distribution in order to determine a low quantile.
+
+Default, 0.05.
 }
   \item{q2}{
-probability of the right distribution in order to determine a high quantile. Default, 0.95.
+probability of the right distribution in order to determine a high quantile.
+
+Default, 0.95.
 }
   \item{tol}{
-tolerance to be used in function \code{uniroot}. Default, 10^(-8).
+tolerance to be used in function \code{uniroot()}.
+
+Default, 10^(-8).
 }
 }
 \details{

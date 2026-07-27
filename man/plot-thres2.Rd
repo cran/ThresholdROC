@@ -23,10 +23,16 @@ This function provides a graph including the sample densities (diseased and non-
 an object of class \code{thres2}.
 }
   \item{bw}{
-vector containing the bandwith for the non-diseased sample in the first position and the bandwith for the diseased sample in the second position (to be passed to \code{density()}). Default, \code{c("nrd0", "nrd0")}.
+vector containing the bandwith for the non-diseased sample in the first position and the bandwith for the diseased sample in the second position (to be passed to \code{density()}).
+
+Default, \code{c("nrd0", "nrd0")}.
 }
   \item{ci}{
-should the confidence interval be plotted? Default, \code{TRUE}. No confidence interval will be plotted if \code{x} does not contain one (that is, \code{x$CI} is \code{NULL}).
+should the confidence interval be plotted?
+
+Default, \code{TRUE}.
+
+No confidence interval will be plotted if \code{x} does not contain one (that is, \code{x$CI} is \code{NULL}).
 }
   \item{which.boot}{
 in case \code{x} contains confidence intervals calculated by bootstrapping, which one should be printed? The user can choose between \code{"norm"} (based on normal distribution) or \code{"perc"} (based on percentiles). Default, \code{"norm"}. This argument is ignored if the confidence intervals were calculated by the delta method.
@@ -70,16 +76,26 @@ a 3-dimensional vector containing:
 logical asking if an automatic legend should be added to the graph. Default, \code{TRUE}.
 }
   \item{leg.pos}{
-position of the legend. Default, \code{"topleft"}. Ignored if \code{legend=FALSE}.
+position of the legend.
+
+Default, \code{"topleft"}.
+
+Ignored if \code{legend=FALSE}.
 }
   \item{leg.cex}{
-number that reescales the size of the legend. Ignored if \code{legend=FALSE}. Default, 1.
+number that reescales the size of the legend. Ignored if \code{legend=FALSE}.
+
+Default, 1.
 }
   \item{xlim}{
-2-dimensional vector indicating the lower and upper limits for x-axis. Default value (NULL) sets those limits automatically.
+2-dimensional vector indicating the lower and upper limits for x-axis.
+
+Default value (NULL) sets those limits automatically.
 }
   \item{ylim}{
-2-dimensional vector indicating the lower and upper limits for y-axis. Default value (NULL) sets those limits automatically.
+2-dimensional vector indicating the lower and upper limits for y-axis.
+
+Default value (NULL) sets those limits automatically.
 }
   \item{main, xlab, \dots}{
 further arguments to be passed to \code{plot()}.

@@ -195,7 +195,7 @@ print.thresTH2 <- function(x, ...){
     cat("\n")
     cat("\nParameters used")
     cat("\n  Disease prevalence:", x$prev)
-    cat("\n  Costs (Ctp, Cfp, Ctn, Cfn):", x$costs)
+    cat("\n  Costs (Ctp, Ctn, Cfp, Cfn): ", x$costs[1, 1], ", ", x$costs[1, 2], ", ", x$costs[2, 1], ", ", x$costs[2, 2], sep = "")
     cat("\n  R:", x$R)
     cat("\n")
 }
@@ -491,7 +491,7 @@ print.thres2 <- function(x, ...){
     cat("\n")
     cat("\nParameters used:")
     cat("\n  Disease prevalence:", x$T$prev)
-    cat("\n  Costs (Ctp, Cfp, Ctn, Cfn):", x$T$costs)
+    cat("\n  Costs (Ctp, Ctn, Cfp, Cfn): ", x$T$costs[1, 1], ", ", x$T$costs[1, 2], ", ", x$T$costs[2, 1], ", ", x$T$costs[2, 2], sep = "")
     cat("\n  R:", x$T$R)
     if (!is.null(x$CI)){
       cat("\n  Significance Level: ", x$CI$alpha)
@@ -515,7 +515,7 @@ print.thres2 <- function(x, ...){
     cat("\n")
     cat("\nParameters used:")
     cat("\n  Disease prevalence:", x$T$prev)
-    cat("\n  Costs (Ctp, Cfp, Ctn, Cfn):", x$T$costs)
+    cat("\n  Costs (Ctp, Ctn, Cfp, Cfn): ", x$T$costs[1, 1], ", ", x$T$costs[1, 2], ", ", x$T$costs[2, 1], ", ", x$T$costs[2, 2], sep = "")
     cat("\n  R:", x$T$R)
     cat("\n  Method:", x$T$method)
     if (!is.null(x$CI)){
@@ -536,7 +536,7 @@ print.thres2 <- function(x, ...){
     cat("\n")
     cat("\nParameters used:")
     cat("\n  Disease prevalence:", x$T$prev)
-    cat("\n  Costs (Ctp, Cfp, Ctn, Cfn):", x$T$costs)
+    cat("\n  Costs (Ctp, Ctn, Cfp, Cfn): ", x$T$costs[1, 1], ", ", x$T$costs[1, 2], ", ", x$T$costs[2, 1], ", ", x$T$costs[2, 2], sep = "")
     cat("\n  R:", x$T$R)
     cat("\n  Method:", x$T$method)
     if (!is.null(x$CI)){
@@ -565,7 +565,7 @@ print.thres2 <- function(x, ...){
     }
     cat("\nParameters used:")
     cat("\n  Disease prevalence:", x$T$prev)
-    cat("\n  Costs (Ctp, Cfp, Ctn, Cfn):", x$T$costs)
+    cat("\n  Costs (Ctp, Ctn, Cfp, Cfn): ", x$T$costs[1, 1], ", ", x$T$costs[1, 2], ", ", x$T$costs[2, 1], ", ", x$T$costs[2, 2], sep = "")
     cat("\n  R:", x$T$R)
     cat("\n  Method:", x$T$method)
     if (!is.null(x$CI)){
@@ -873,7 +873,7 @@ varDeltaEq2 <- function(k1, k2, rho, costs){
   n2 <- length(k2)
   # matrices
   d <- matrix(c(derMeanNDisEq(k1, k2, rho, costs), derMeanDisEq(k1, k2, rho, costs), derVarEq(k1, k2, rho, costs)), byrow=T, ncol=3, nrow=1)
-  sigma <- matrix(c(varMeanEq(k1, k2, n2), 0, 0, 0, varMeanEq(k1, k2, n1), 0, 0, 0, varVarEq(k1, k2)), byrow=T, ncol=3, nrow=3)
+  sigma <- matrix(c(varMeanEq(k1, k2, n1), 0, 0, 0, varMeanEq(k1, k2, n2), 0, 0, 0, varVarEq(k1, k2)), byrow=T, ncol=3, nrow=3)
   # Var(T)=d*sigma*d^T, Skaltsa et al 2010
   est <- d%*%sigma%*%t(d)
   return(est)
@@ -1004,7 +1004,7 @@ varDeltaUn2 <- function(k1, k2, rho, costs){
   # n's
   n1 <- length(k1)
   n2 <- length(k2)
-  ctrl <- sqroot(k1,k2,rho,costs) 	
+  ctrl <- sqroot(k1, k2, rho, costs) 	
   if(ctrl < 0){
     est <- NA
     warning("Negative discriminant; cannot solve the second-degree equation")

@@ -4,7 +4,7 @@
 \title{Response to chemotherapy data
 }
 \description{
-This \code{data.frame} contains the data from a study on large primary breast cancer, in which the aim was to evaluate teh use of PET/CT imagining in predicting response to neoadjuvant chemotherapy. The study recruited 50 patients. The following variables have been collected:
+This \code{data.frame} contains the data from a study on large primary breast cancer, in which the aim was to evaluate the use of PET/CT imagining in predicting response to neoadjuvant chemotherapy. The study recruited 50 patients. The following variables have been collected:
 
 \itemize{
   \item{\code{id}   Patient identifier}
